@@ -28,7 +28,7 @@ be used to send command to a computer. In this first lab, you will learn the bas
 
 # 1.2.a) MacOS Users.
 
-MacOS already contains all the tools needed. Launch the "Terminal" app and type: ssh [login]@lugh.biology.msstate.edu
+MacOS already contains all the tools needed. Launch the "Terminal" app and type: **ssh -X  [login]@lugh.biology.msstate.edu**
 where [login] is to be substituted by your actual login name.
 
 If you have difficulties locating the Terminal app, you can find some help here: https://macpaw.com/how-to/use-terminal-on-mac
@@ -38,7 +38,7 @@ If you have difficulties locating the Terminal app, you can find some help here:
 By default, Windows does not ship with an ssh/terminal app (although that might not be true of the very latest versions).
 Windows users should install the following software: MobaXterm (available for free here: https://mobaxterm.mobatek.net/)
 
-After installing and launching MobaXterm, you can connect to the server with the following command line: ssh [login]@lugh.biology.msstate.edu
+After installing and launching MobaXterm, you can connect to the server with the following command line: **ssh -X [login]@lugh.biology.msstate.edu**
 where [login] is to be substituted by your actual login name.
 
 
@@ -110,6 +110,57 @@ To change the working directory back to the Desktop, you'll need to move up to t
 Removing the "test" folder and all its content (**be very careful with this command, there is no "undo" when deleting files/folders in the shell)**: **rm -rf test**
 
 
-Exercise: use the commands mkdir and cd to create a tree-like pattern of folders for storing movies according to their type and year of release as shown below.
+**Exercise**: use the commands mkdir and cd to create a tree-like pattern of folders for storing movies according to their type and year of release as shown below.
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/tree-file-01.jpg)
+
+# 2.3: Basic shell scripts
+
+We will now connect back to the server. Once connected to the server, find what your current working directory is. Which command do you use for this? What is the result of this command?
+
+Create an empty file named "script1.sh" with the command: **touch script1.sh**
+
+Type the command **ls** and then **ls -lh**. What do you observe?
+Make the file "script1.sh" executable with the command **chmod script1.sh** and then type **ls -lh**. What do you notice?
+
+We will now edit the file "script1.sh". For this, you can use the command **gedit script1.sh**. This will start a basic text editor (it might take a few seconds to start).
+If this command does not work (on some MacOS systems you will need to install X11/Quartz for this to work: https://support.apple.com/en-us/HT201341 and https://www.xquartz.org/). Alternatively, you can use a non-graphical text editor: nano with the following command: **nano script1.sh**
+
+Using the text editor (gedit or nano), type the following text in your "script1.sh" file:
+
+> #!/bin/bash
+>
+> echo "Hello World"
+
+Save and exit. You can display the content of a text file in the terminal with the command **cat**. For example, here: **cat script1.sh**
 
 
+Execute the script with the following command line: **./script1.sh**
+What do you observe?
+
+Working with variable: edit your "script1.sh" file to contain the following text:
+
+> #!/bin/bash
+>
+> echo "$1"
+
+"$1" is a variable, which will take the value of the first parameter passed on to the script. Let's illustrate this with an example by typing **./script1.sh [your name]**
+
+What do you observe?
+
+
+The following example will illustrate what programming is great at: performing a repetitive task automatically! We will write a simply script that displays the numbers from 1 to 10. In real life, this type of algorithms can be very useful to perform tasks on lists of files for example.
+
+Create an empty file "script-loop.sh" and make it executable. Edit the file with the following text:
+
+> #!/bin/bash
+>
+> for i in {1..10}
+> do
+>    echo $i
+> done
+
+
+Execute the script. What do you observe?
+
+**Exercise**: Modify the last script so that the maximum number (10 in this example) is now a variable passed on as the first argument to the script.
