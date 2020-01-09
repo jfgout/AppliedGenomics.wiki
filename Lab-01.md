@@ -164,3 +164,6 @@ Create an empty file "script-loop.sh" and make it executable. Edit the file with
 Execute the script. What do you observe?
 
 **Exercise**: Modify the last script so that the maximum number (10 in this example) is now a variable passed on as the first argument to the script.
+
+
+That's it for today. Next week, we'll apply what we learned today to look at DNA sequence files and start assembling a genome!
