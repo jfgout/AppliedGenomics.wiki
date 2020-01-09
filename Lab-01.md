@@ -66,4 +66,50 @@ For MacOS users, you can follow the instructions from this website: https://www.
 # 2. First steps in the shell:
 
 
-A good resource for learning 
+A good resource for learning the shell: http://linuxcommand.org/lc3_learning_the_shell.php
+
+We will perform the first shell exercises locally (= on your computer, by opposition to on the supercomputer) so that you can see the results with your computer's graphical interface.
+
+# 2.1: Hello world.
+
+Let's start with the classic "Hello World" command. Type the following command in the terminal:
+
+**echo Hello World**
+
+What was the result of this command?
+
+Now, try to type the following command in the terminal:
+
+**Hello World**
+
+What was the result of this command?
+
+Now, press the up arrow on your keyboard, once, twice, ... This will recall the last commands typed in the terminal. Remember this shortcut, it will be extremely useful.
+
+# 2.2: File system organization
+
+Corresponding tutorial: http://linuxcommand.org/lc3_lts0020.php
+
+Just like the file explorer (Finder on MacOS, Windows File explorer on Windows) allows you to navigate the file system, you can navigate the file system in the terminal using a few commands.
+
+Let's start with **pwd** (Path to Working Directory). This command will display the current working directory. Type **pwd** in your terminal and observe the result.
+
+To list the files (and folders) present in the working directory, type the command **ls** and observe the result.
+
+The third command we will learn in this section is **cd** (change directory). Odds are your current working directory is your home directory (default) which should contain a folder named "Desktop". To move into the Desktop folder, type: **cd Desktop**
+
+After changing the working directory to the Desktop, type the following command to create a folder "test" on your Desktop:
+
+**mkdir test**
+
+You should see the folder test created on your Desktop. Now, move into the test folder and create a sub-folder "sub-test". Create an empty file named "file1" with the command: **touch file1**
+Use your computer's graphical interface to visualize the result of these commands.
+
+To change the working directory back to the Desktop, you'll need to move up to the parent directory (you are currently in "test", which is a subfolder of Desktop). This can be done with the following command: **cd ..**
+
+Removing the "test" folder and all its content (**be very careful with this command, there is no "undo" when deleting files/folders in the shell)**: **rm -rf test**
+
+
+Exercise: use the commands mkdir and cd to create a tree-like pattern of folders for storing movies according to their type and year of release as shown below.
+
+
