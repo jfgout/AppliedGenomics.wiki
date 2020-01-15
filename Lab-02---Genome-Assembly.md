@@ -42,3 +42,70 @@ Before we can use the software Spades, you will need to type the following comma
 **module load spades/3.13.0**  
 Note that if you log out and then log back in to the server, you will need to type this command again before using spades (the effect of command lasts only as long as your current session on the server - if you are curious about what this "module" command does, you can read more about it here: http://modules.sourceforge.net/ However, for the purpose of this class, you only need to remember to use this command before using spades or any over software listed under **module avail**).
 
+
+Look into the online spades manual (http://cab.spbu.ru/files/release3.14.0/manual.html#sec3) to find the correct syntax to run spades with two files (paired-end reads from one Illumina library).  
+
+To help you find the correct syntax, here are a few points to consider:  
+* Are the reads stored in file pairs or interleaved files?
+* Which file contains the left reads and which file contains the right reads?
+* Where should the results be stored? (see the "-o" option under **Basic options** paragraph)
+
+If you have the correct command line, spades should start working and your screen will look like this:
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/spades-01.png)
+
+Congratulations, you are on your way to assembling a genome! However, after a few minutes (before spades is finished assembling the genome), you should see this error message:
+
+**Message from admin_lugh@lugh.biology.msstate.edu on (none) at 16:43 ...  
+Your process spades-core (10352) was killed because it exceeded the maximum time (10 minutes) allowed for interractive processes on Lugh.  
+Use the Sun Grid Engine queueing system to run longer processes.**
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/spades-02.png)
+
+
+So, let's use the Sun Grid Engine to run the spades assembly command!
+
+# 3. Submitting jobs on the server
+
+Commands like ls, cat, head, ... take (milli)seconds to run. However, a command like the spades assembly we are trying to perform can request the full attention of the computer's processor(s) for several minutes/hours. As a consequence, if several users are trying to run such intensive commands at the same time, it can result in a very slow system.  
+To avoid this problem (so that you don't have to wait 10 seconds to see the result of a simple **ls** command), jobs (a job = a series of commands) that are expected to take more than a minute or so to run should be submitted via the job submission process. Here is how it is done:
+
+### 3.1 Preparing the submission.
+
+Create a file in which you will write all the commands to be run for this job. Remember, you can create an empty file with the command **touch**  
+For example: **touch assembly.sh**
+
+Then, edit the file with gedit or nano (or any other text editor available on lugh) to contain the following text:
+
+`#!/bin/bash
+
+cd [path to your working directory]
+
+module load spades/3.13.0
+
+[your spades command]
+`
+### 3.2 Submitting the job
+
+To submit your job, after saving your job file, type the following command:  
+**qsub -S /bin/bash [your job file]**
+
+You can check the status of your job(s) by typing **qstat**  
+A state value of **r** means "running" (**qw** means waiting in queue)
+
+### 3.3 Checking the results
+
+Once your job is not listed anymore by the **qstat** command, its execution is finished. You can check for potential error messages in two files ([jobFileName].o[jobNumber] and [jobFileName].e[jobNumber]) automatically created in your home directory.
+
+Now, check if Spades successfully produced a genome assembly.
+
+
+# 4. Exercise: Checking and improving the quality of the genome assembly.
+
+Use the program **fastaStats** (available directly in the command line, no need to use "module load") to obtain statistics about the genome assembly produced by spades.
+
+The folder /mnt/scratch/AppliedGenomics/GenomeAssembly/PacBio/ contains one file with PacBio sequencing reads. What is the main difference between PacBio and Illumina reads?
+
+These PacBio reads were obtained from the same organism as the Illumina reads used earlier. Find how to supply both the Illumina and PacBio reads to spades and get a new genome assembly that combines both types of data.
+
+Use the **fastaStats** utility to compare the two genome assemblies and discuss the results.
