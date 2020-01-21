@@ -155,10 +155,10 @@ Create an empty file "script-loop.sh" and make it executable. Edit the file with
 
 > #!/bin/bash
 >
-> for i in {1..10}
-> do
->    echo $i
-> done
+> for i in {1..10}  
+> do  
+>    echo $i  
+> done  
 
 
 Execute the script. What do you observe?
