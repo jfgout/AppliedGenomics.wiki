@@ -121,7 +121,7 @@ We will now connect back to the server. Once connected to the server, find what 
 Create an empty file named "script1.sh" with the command: **touch script1.sh**
 
 Type the command **ls** and then **ls -lh**. What do you observe?
-Make the file "script1.sh" executable with the command **chmod script1.sh** and then type **ls -lh**. What do you notice?
+Make the file "script1.sh" executable with the command **chmod +x script1.sh** and then type **ls -lh**. What do you notice?
 
 We will now edit the file "script1.sh". For this, you can use the command **gedit script1.sh**. This will start a basic text editor (it might take a few seconds to start).
 If this command does not work (on some MacOS systems you will need to install X11/Quartz for this to work: https://support.apple.com/en-us/HT201341 and https://www.xquartz.org/). Alternatively, you can use a non-graphical text editor: nano with the following command: **nano script1.sh**
