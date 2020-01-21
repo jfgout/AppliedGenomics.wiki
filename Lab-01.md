@@ -157,7 +157,7 @@ Create an empty file "script-loop.sh" and make it executable. Edit the file with
 >
 > for i in {1..10}  
 > do  
->    echo $i  
+>    &nbsp; &nbsp; &nbsp; echo $i  
 > done  
 
 
