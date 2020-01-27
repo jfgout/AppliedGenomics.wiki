@@ -77,18 +77,21 @@ For example: **touch assembly.sh**
 
 Then, edit the file with gedit or nano (or any other text editor available on lugh) to contain the following text:
 
-`#!/bin/bash
+***
 
-cd [path to your working directory]
+`#!/bin/bash`
 
-module load spades/3.13.0
+`cd [path to your working directory]`  
+`module load spades/3.13.0`  
+`[your spades command]`  
 
-[your spades command]
-`
+***
+
+
 ### 3.2 Submitting the job
 
 To submit your job, after saving your job file, type the following command:  
-**qsub -S /bin/bash [your job file]**
+**qsub -q class.q [your job file]**
 
 You can check the status of your job(s) by typing **qstat**  
 A state value of **r** means "running" (**qw** means waiting in queue)
