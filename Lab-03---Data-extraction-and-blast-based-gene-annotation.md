@@ -23,7 +23,7 @@ This is done with the command "**makeblastdb**" . You can create a custom databa
 
 `makeblastdb –in mydb.fsa –dbtype nucl –parse_seqids`
 
-"makeblastdb" is available with: module load blast/2.8.1
+"makeblastdb" is available with: **module load blast/2.8.1**
 
 You can read a more detailed documentation at [https://www.ncbi.nlm.nih.gov/books/NBK279688/](https://www.ncbi.nlm.nih.gov/books/NBK279688/).
 
