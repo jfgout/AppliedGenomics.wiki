@@ -34,7 +34,7 @@ After you have created the local database, list the files present in the folder 
 Annotating all the genes present in a genome assembly requires the use of complex pipelines. Here, we will focus on small regions or specific genes to illustrate the important principles behind gene annotation.
 Let's start by extracting the region from 38710 to 40200 of the second scaffold.
 
-Use a combination of "**grep**" and **"head"** to find the exact name of the second scaffold from the assembly fasta file. Then, use the **blastdbcmd** command to extract the relevant region into a file that you will name "**sequence-01.fna**".
+Use a combination of "**grep**" and **"head"** to find the exact name of the second scaffold from the assembly fasta file (see here: https://www.geeksforgeeks.org/piping-in-unix-or-linux/ for an explanation of chaining commands with a 'pipe'). Then, use the **blastdbcmd** command to extract the relevant region into a file that you will name "**sequence-01.fna**".
 See help on using blastdbcmd here: [https://www.ncbi.nlm.nih.gov/books/NBK279684/table/appendices.T.blastdbcmd_application_opti/](https://www.ncbi.nlm.nih.gov/books/NBK279684/table/appendices.T.blastdbcmd_application_opti/)
 
 ### Searching for an open reading frame.
