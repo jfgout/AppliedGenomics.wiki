@@ -17,7 +17,7 @@ Use the command "head" to extract a small portion of the assembly and search for
 
 ### Local BLAST database building
 
-We will now identify the location of genes in the assembly. The first step consists in "transforming" the assembly into a database from which any sequence can be extracted (for example if you want to extract sequence covering the positions 8,000 to 9,000 of scaffold "NODE_1") and against which BLAST queries can be executed.
+We will now identify the location of a few genes in the assembly. The first step consists in "transforming" the assembly into a database from which any sequence can be extracted (for example if you want to extract sequence covering the positions 8,000 to 9,000 of scaffold "NODE_1") and against which BLAST queries can be executed.
 
 This is done with the command "**makeblastdb**" . You can create a custom database from a multi-FASTA file of sequences with this minimal command:
 
@@ -32,16 +32,16 @@ After you have created the local database, list the files present in the folder 
 ### Extracting a specific region of the genome.
 
 Annotating all the genes present in a genome assembly requires the use of complex pipelines. Here, we will focus on small regions or specific genes to illustrate the important principles behind gene annotation.
-Let's start by extracting the region from 38750 to 40150 of the second scaffold.
+Let's start by extracting the region from 38710 to 40200 of the second scaffold.
 
-Use a combination of "**grep**" and **"head"** to find the exact name of the second scaffold from the assembly fasta file. Then, use the blastdbcmd command to extract the relevant region into a file that you will name "**sequence-01.fna**".
+Use a combination of "**grep**" and **"head"** to find the exact name of the second scaffold from the assembly fasta file. Then, use the **blastdbcmd** command to extract the relevant region into a file that you will name "**sequence-01.fna**".
 See help on using blastdbcmd here: [https://www.ncbi.nlm.nih.gov/books/NBK279684/table/appendices.T.blastdbcmd_application_opti/](https://www.ncbi.nlm.nih.gov/books/NBK279684/table/appendices.T.blastdbcmd_application_opti/)
 
 ### Searching for an open reading frame.
 
 Use the program **basicORF_finder** to find the location of the longest Open Reading Frame (ORF) in the sequence you've just extracted. Column #2 of the output is the position of start of the ORF and column #3 is the size of the ORF.
 
-**Question 5**: This sequence is likely to contain a protein-coding gene. What would be the coordinates of the gene in the assembly?
+**Question 5**: This sequence is likely to contain a protein-coding gene. What would be the coordinates of this gene in the assembly?
 
 Extract the exact sequence of the gene from the assembly and translate the sequence using an online DNA-to-protein translation tool (for example: https://web.expasy.org/translate/)
 
@@ -57,3 +57,4 @@ The file **/mnt/scratch/AppliedGenomics/Annotation/yfjD.faa** contains the seque
 
 **Question 8**: Where is the gene yfjD located in your genome assembly?
 
+**Question 9**: Find a gene encoding an Aldehyde-alcohol dehydrogenase in the assembly. Provide some details about how you proceeded to identify this gene.
