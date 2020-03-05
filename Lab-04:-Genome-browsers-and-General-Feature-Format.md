@@ -37,7 +37,7 @@ From the main _C. elegans_ page, click on the "Example region" link to display t
 
 All the information displayed in the genome browser can be stored in a text-tabulated file following a certain syntax: the General Feature Format.
 
-Read the general description of the GFF format here: [ensembl.org/info/website/upload/gff3.html](ensembl.org/info/website/upload/gff3.html)
+Read the general description of the GFF format here: [ http://ensembl.org/info/website/upload/gff3.html]( http://ensembl.org/info/website/upload/gff3.html)
 
 Here is the part of the GFF file describing the first transcript W03F9.5.1 of gene WBGene00006648 (the gene mentioned in Q5).
 
