@@ -20,7 +20,7 @@ From the main _C. elegans_ page, click on the "Example region" link to display t
 
 3. Navigate to a new region of the genome: Chromosome V, between the positions 156,000 and 186,200.  
   
-Questions:
+### Questions:
 
 **Q1.** Is this region toward the beginning, middle or end of chromosome V?  
 
@@ -32,5 +32,39 @@ Questions:
 
 **Q5.** Identify and describe a case of alternative splicing in this region.
 
+  
+# General Feature Format
+
+All the information displayed in the genome browser can be stored in a text-tabulated file following a certain syntax: the General Feature Format.
+
+Read the general description of the GFF format here: [ensembl.org/info/website/upload/gff3.html](ensembl.org/info/website/upload/gff3.html)
+
+Here is the part of the GFF file describing the first transcript W03F9.5.1 of gene WBGene00006648 (the gene mentioned in Q5).
+
+`V	WormBase	gene	156825	166866	.	+	.	ID=gene:WBGene00006648;Name=ttb-1;biotype=protein_coding;description=Transcription initiation factor IIB;gene_id=WBGene00006648`  
+`V	WormBase	mRNA	156825	166866	.	+	.	ID=transcript:W03F9.5.1;Parent=gene:WBGene00006648;Name=W03F9.5.1;biotype=protein_coding;transcript_id=W03F9.5.1`  
+`V	WormBase	five_prime_UTR	156825	156830	.	+	.	Parent=transcript:W03F9.5.1`  
+`V	WormBase	exon	156825	156937	.	+	.	Parent=transcript:W03F9.5.1;Name=W03F9.5.1.e1;`  
+`V	WormBase	CDS	156831	156937	.	+	0	ID=CDS:W03F9.5.1;Parent=transcript:W03F9.5.1;protein_id=W03F9.5.1`  
+`V	WormBase	exon	157019	157286	.	+	.	Parent=transcript:W03F9.5.1;Name=W03F9.5.1.e2`  
+`V	WormBase	CDS	157019	157286	.	+	1	ID=CDS:W03F9.5.1;Parent=transcript:W03F9.5.1;protein_id=W03F9.5.1`  
+`V	WormBase	exon	160308	160642	.	+	.	Parent=transcript:W03F9.5.1;Name=W03F9.5.1.e3`  
+`V	WormBase	CDS	160308	160642	.	+	0	ID=CDS:W03F9.5.1;Parent=transcript:W03F9.5.1;protein_id=W03F9.5.1`  
+`V	WormBase	CDS	163140	163350	.	+	1	ID=CDS:W03F9.5.1;Parent=transcript:W03F9.5.1;protein_id=W03F9.5.1`  
+`V	WormBase	exon	163140	163364	.	+	.	Parent=transcript:W03F9.5.1;Name=W03F9.5.1.e4`  
+`V	WormBase	three_prime_UTR	163351	163364	.	+	.	Parent=transcript:W03F9.5.1`
+`V	WormBase	exon	166568	166866	.	+	.	Parent=transcript:W03F9.5.1;Name=W03F9.5.1.e5`  
+`V	WormBase	three_prime_UTR	166568	166866	.	+	.	Parent=transcript:W03F9.5.1`
 
 
+**Exercise:** Create a GFF file (**make sure to use a text editor such as TextEdit on Mac or Notepadd on Windows and save the document as plain text!**) that contains the following annotation:  
+A protein-coding gene (pick a name for your gene, your choice) on chromosome V, strand +, positions: 92,450 to 95,200.
+This gene is made of 2 exons separated by one intron (intron location: 93232-93799).
+The first 150 nt of the gene are the 5 prime UTR.  
+
+Pro Tip: use a "**.gff3**" extension for your file name.
+  
+
+Use Ensembl's Custom tracks functionality to upload your gff file and display its content. **Include in your lab report a screenshot of the genome browser displaying the information from your gff file**.
+
+Include the content of your gff file in your lab report.
