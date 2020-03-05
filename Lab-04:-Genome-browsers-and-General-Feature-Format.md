@@ -59,7 +59,7 @@ Here is the part of the GFF file describing the first transcript W03F9.5.1 of ge
 
 **Exercise:** Create a GFF file (**make sure to use a text editor such as TextEdit on Mac or Notepadd on Windows and save the document as plain text!**) that contains the following annotation:  
 A protein-coding gene (pick a name for your gene, your choice) on chromosome V, strand +, positions: 92,450 to 95,200.
-This gene is made of 2 exons separated by one intron (intron location: 93232-93799).
+This gene is made of 2 exons separated by one intron (intron location: 93,232-93,799).
 The first 150 nt of the gene are the 5 prime UTR.  
 
 Pro Tip: use a "**.gff3**" extension for your file name.
@@ -68,3 +68,5 @@ Pro Tip: use a "**.gff3**" extension for your file name.
 Use Ensembl's Custom tracks functionality to upload your gff file and display its content. **Include in your lab report a screenshot of the genome browser displaying the information from your gff file**.
 
 Include the content of your gff file in your lab report.
+
+![Ensembl custom tracks](https://github.com/jfgout/AppliedGenomics/blob/master/img/ensembl-custom-tracks.jpg)
