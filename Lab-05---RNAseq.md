@@ -1,16 +1,16 @@
 # Introduction.
 
-RNAseq (RNA sequencing) is a genomics/transcriptomics technique which consists in extracting RNA molecules from cells, generating the corresponding cDNA via reverse-transcription and sequencing of the cDNA molecules (see lectures #10 and 11).
+RNAseq (RNA sequencing) is a genomics/transcriptomics technique which consists in extracting RNA molecules from cells, generating the corresponding cDNA via reverse-transcription and sequencing these cDNA molecules (see lectures #10 and 11).
 
 The main application of RNAseq is to quantify the expression level of genes. The number of RNAseq reads coming from a given gene is used as a proxy for its expression level (see the RPKM formula in lecture #10).
 
 Another application of RNAseq is to identify the location of genes (and more precisely, the location of exons).
 
-In this lab, we will use a real RNAseq dataset for both application.
+In this lab, we will use a real RNAseq dataset for both applications.
 
 # 1. Annotation of transcripts on chromosome XVI (_Saccharomyces cerevisiae_)
 
-The folder /mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406 contains a file (XVI.fastq) with RNAseq reads from chromosome XVI of _S. cerevisiae_.  
+The folder `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406` contains a file (`XVI.fastq`) with RNAseq reads from chromosome XVI of _S. cerevisiae_.  
 
 ## 1.1 Read mapping
 
@@ -40,11 +40,11 @@ It indicates that the path to the first mandatory argument is erroneous.
 Once you have the right command line, it should take a while to go past this message:  
 `Mapping left_kept_reads to genome Saccharomyces_cerevisiae.R64-1-1.dna.toplevel with Bowtie2 `
   
-At this point, you can interrupt the command with `ctrl+c` and copy-paste the correct command in your script file which you then submit with qsub.  
+At this point, you can interrupt the command with `ctrl+c` and copy-paste the correct command in your script file which you then submit with `qsub`. Mapping should take only a few minutes to be completed.  
   
 Once the mapping is done, you should have several files inside the output directory, including a 19M file named `accepted_hits.bam`.  
   
-The file `accepted_hits.bam` contains the mapping coordinates of each read that was mapped by tophat. Howver, this file is in a binary format, so you wont be able to explore it with the usual tools (cat, less, head, ...). For those of you curious to know how the mapping information is encoded, you can see a plain-text version of the same file here: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/XVI-accepted_hits.sam`
+The file `accepted_hits.bam` contains the mapping coordinates of each read that was mapped by tophat. However, this file is in a binary format, so you wont be able to explore it with the usual tools (cat, less, head, ...). For those of you curious to know how the mapping information is encoded, you can see a plain-text version of the same file here: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/XVI-accepted_hits.sam`
 
 
 ## 1.2 Transcript annotation building
@@ -59,6 +59,8 @@ The only option that should be specified is the location of the directory where 
 After you successfully run cufflinks, the result directory should contain a number of files, including one named `transcripts.gtf`  
 You may use less (or any other command you prefer) to look at the content of this file. It should look quite familiar to you if you remember the previous lab (Genome Browsers and GFF files).  
 
+**Question**: Looking at this annotation file, do introns seems to be frequent or rare in _S. cerevisiae_? Is this surprising? Why?
+
 ## 1.3 Visualizing the annotation
 
 You will now use the ensembl website to visualize the annotation (transcripts.gtf) that you have generated. To do this, you will need to transfer the transcripts.gtf file to your computer using scp (see: https://kb.iu.edu/d/agye).  
@@ -66,7 +68,10 @@ If you experience difficulties using scp, I've also uploaded the transcripts.gtf
   
 Next step: go to [https://fungi.ensembl.org/Saccharomyces_cerevisiae/Location/View?r=XVI:20266-41273;db=core](https://fungi.ensembl.org/Saccharomyces_cerevisiae/Location/View?r=XVI:9763-51778;db=core) and load the transcripts.gtf file as a custom track (see previous lab).  
   
-Make sure you are looking at the region: **XVI:9763-51778** and compare your custom track to the SGD track.   Question: Assuming that the SGD track is perfect, what kind of errors do you find for your custom track in this region?  
+Make sure you are looking at the region: **XVI:9763-51778** and compare your custom track to the SGD track. 
+  
+ 
+**Question**: Compare your custom track to the SGD track (already displayed by default in ensembl). Assuming that the SGD track is perfect, what kind of errors do you find for your custom track in this region?  
   
   
   
@@ -79,12 +84,36 @@ You can also read the publication that resulted form this analysis here (optiona
   
 You will find 4 RNAseq Illumina fastq files in `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406`:  
   
-`SRX4506363.fastq --> aerobic condition, replicate #1  `
-`SRX4506364.fastq --> aerobic condition, replicate #2  `
-`SRX4506365.fastq --> anaerobic condition, replicate #1  `
-`SRX4506366.fastq --> anaerobic condition, replicate #2  `
+`SRX4506363.fastq --> aerobic condition, replicate #1`  
+`SRX4506364.fastq --> aerobic condition, replicate #2`  
+`SRX4506365.fastq --> anaerobic condition, replicate #1`  
+`SRX4506366.fastq --> anaerobic condition, replicate #2`  
+
+**Question**: What is the point of having replicates of the same condition?
 
 
-YIL053W
-YJR150C
+## 2.1: Read mapping
 
+You will use tophat (same as in 1.1) to map each of these 4 fastq files onto the yeast reference genome. However, this time we will 'help' tophat by providing it the yeast genome annotation. This allows tophat to know where the introns are, speeding up the mapping process.  
+The yeast annotation file is available here: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/DB/Saccharomyces_cerevisiae.R64-1-1.84.gff3`  
+Locate in the help of tophat (http://ccb.jhu.edu/software/tophat/manual.shtml#toph) under the paragraph **Supplying your own transcript annotation data** how to do so. We will also be using the `--no-novel-juncs` option to tell tophat to not search for splice junctions absent from the annotation (remember: annotations are never perfect and it is common practice to use novel RNAseq dataset to improve the annotation and discover new splicing junctions - however, we will not be doing this here).  
+
+Submit your 4 tophat commands as a job. **Make sure to specify a different output folder for each of the 4 files.**  This step can take over an hour to complete, so when your job is running you can go directly to the step 2.3 of this lab and come back to perform 2.2 after your mapping job is finished.
+
+## 2.2: FPKM calculation
+
+Use cufflinks (as in 1.2) to compute the FPKM values for each of the 4 mapping results (each one should have its own **accepted_hits.bam** file). Contrary to step 1.3, this time we will provide cufflinks with the official yeast genome annotation (/mnt/scratch/AppliedGenomics/RNAseq-yeast/DB/Saccharomyces_cerevisiae.R64-1-1.84.gff3) so that it does not have to guess the location of genes/transcripts. To do so, you will use the "--GTF <GTFF file>" when running cufflinks.  
+
+## 2.3: Inspecting the expression level of a few genes.
+
+Each cufflinks run should produce a file named **genes.fpkm_tracking**. This file contains (among other things) the FPKM value for each gene in the annotation.  
+Because the mapping can take a long time, I've pre-computed these files and made them available here: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/solution-public`
+
+Use the command **head** to look at these files. The data is organised in columns separated by a tabulation. The first line is a header line indicating what each column represents, the rest of the file is the actual data. Locate the column containing the FPKM value (4th from the end).  
+  
+Use the command **grep** on these files to find the FPKM value for these two genes: YIL053W and YJR150C  
+
+Include in your lab report a table with the FPKM value of these two genes in each of the 4 samples analyzed.  
+
+**Questions**: Based on these FPKM values, what can you say regarding the induction/repression of these genes between aerobic and anaerobic conditions? How do the differences in FPKM between conditions compare to the differences between replicates?  
+Use the https://www.yeastgenome.org/ website to obtain some information on each of these two genes. Based on this information, are the expression patterns that you have observed surprising/expected/something else?
