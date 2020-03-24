@@ -50,6 +50,9 @@ The file `accepted_hits.bam` contains the mapping coordinates of each read that 
 ## 1.2 Transcript annotation building
 
 You will now use the program cufflinks ([http://cole-trapnell-lab.github.io/cufflinks/cufflinks/index.html](http://cole-trapnell-lab.github.io/cufflinks/cufflinks/index.html)) to parse the `accepted_hits.bam` file (this program is capable of working with this type of binary file).  
+  
+`module load cufflinks/2.2.1`
+
 cufflinks will perform two actions: (1) merge each overlapping transcribed region into one transcript and (2) compute the FPKM value (see lecture #10) for each of these transcripts.  
 To illustrate point (1), imagine there are overlapping reads covering positions 100 to 400 of chromosome I, then no read from position 401 to 600, then again overlapping reads from 601 to 800.  
 Under this scenario, cufflinks will annotate two genes: one from 100 to 400 and the other from position 601 to 800.  
