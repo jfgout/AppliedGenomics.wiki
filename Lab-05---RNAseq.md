@@ -153,11 +153,17 @@ Type the following commands in R:
 \# This part requires that you have the X11 forwarding activated (if you cannot open gedit on the server, this part will not work). It might take a few seconds before the image appears if you are working from home unless you have an extremely fast internet connection.  
 `hist( log2(t$aero1 + 0.01) , nclass=100, col="red" )`  
 \# Note that we are using the log2 transformation of the FPKM values and we add 0.01 to each FPKM value to avoid doing a log2-transformation of a zero value.  
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph01-distrib.png)
+
   
 \# The next step consists in looking at how similar the FPKM values are between replicates.  
 \# Visual representation with a scatter plot:  
 `plot( log2(t$aero1+0.01) , log2(t$aero2+0.01) )`  
-  
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph02.png)  
+
+
 \# And calculation of the r-square value:  
 `summary(lm(log2(t$aero1+0.01) ~ log2(t$aero2+0.01) ) )`  
 
