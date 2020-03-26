@@ -120,3 +120,16 @@ Include in your lab report a table with the FPKM value of these two genes in eac
 
 **Questions**: Based on these FPKM values, what can you say regarding the induction/repression of these genes between aerobic and anaerobic conditions? How do the differences in FPKM between conditions compare to the differences between replicates?  
 Use the https://www.yeastgenome.org/ website to obtain some information on each of these two genes. Based on this information, are the expression patterns that you have observed surprising/expected/something else?
+
+
+# 3. Going even further.
+
+This part is not mandatory/not graded. However, if you have already finished the lab and want to learn more, you'll find some useful information below.
+
+## 3.1 How to automatize most of the process?
+
+Writing the job submission file with the tophat command for each sequencing read file is manageable when dealing with only 4 files but it would be extremely tedious to do so with 400 files. One way to handle large number of files is to write a bash script that will perform the task of crafting the tophat and cufflinks commands and even submit the jobs for you.  
+I've created such a file which you can find here: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/solution-public/runAll.sh`  
+Copy this file into your home directory and edit the script so that the "bd_out" variable points to a folder inside your home directory (where you have write permissions). Remember: everything after a "#" in a script file is a comment.  
+Then, run the script (from the folder where you have copied the script, type: `./runAll.sh`) and see how it creates all the job files for you.
+
