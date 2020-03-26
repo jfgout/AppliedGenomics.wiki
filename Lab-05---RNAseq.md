@@ -175,4 +175,17 @@ Type the following commands in R:
 
 `plot( log2(t$aero1+0.01) , log2(t$anaero1+0.01), xlab="Aerobic replicate #1", ylab="Anaerobic replicate #1" )`  
   
-![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph03.png)
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph03.png)  
+  
+\# Computing the average FPKM value across the two replicates:
+`t$aero = (t$aero1 + t$aero2) / 2`  
+`t$anaero = (t$anaero1 + t$anaero2) / 2`  
+
+\# Finally, let's highlight the two genes that we looked at earlier in the lab:
+
+`tr = t[which( is.element(t$geneID, c("YIL053W", "YJR150C"))==T ) , ]`  
+`plot( log2(t$aero+0.01) , log2(t$anaero+0.01), xlab="Aerobic (average)", ylab="Anaerobic (average)" )`  
+`points( log2(tr$aero+0.01) , log2(tr$anaero+0.01), pch=23, col="red", bg="red" )`  
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph04.png)
+
