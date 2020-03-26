@@ -177,7 +177,7 @@ Type the following commands in R:
   
 ![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph03.png)  
   
-\# Computing the average FPKM value across the two replicates:
+\# Computing the average FPKM value across the two replicates:  
 `t$aero = (t$aero1 + t$aero2) / 2`  
 `t$anaero = (t$anaero1 + t$anaero2) / 2`  
 
