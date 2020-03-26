@@ -167,3 +167,12 @@ Type the following commands in R:
 \# And calculation of the r-square value:  
 `summary(lm(log2(t$aero1+0.01) ~ log2(t$aero2+0.01) ) )`  
 
+\# In an ideal world, all points on the graph will be on the diagonal (y=x) and the r-square value would be equal to 1.0  
+\# The variation that you observe here comes from both biological variation (the expression level of genes is not going to be the same in two different cells, even if these two cells have the same genotype and are maintained in the same condition) and technical variation.
+
+  
+\# If we now compare the FPKM values between aerobic and anaerobic, you will see that the points tend to fall much further away from the diagonal.  
+
+`plot( log2(t$aero1+0.01) , log2(t$anaero1+0.01), xlab="Aerobic replicate #1", ylab="Anaerobic replicate #1" )`  
+  
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph03.png)
