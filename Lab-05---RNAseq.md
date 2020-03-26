@@ -159,4 +159,5 @@ Type the following commands in R:
 `plot( log2(t$aero1+0.01) , log2(t$aero2+0.01) )`  
   
 \# And calculation of the r-square value:  
-summary(lm(log2(t$aero1+0.01) ~ log2(t$aero2+0.01) )  
+`summary(lm(log2(t$aero1+0.01) ~ log2(t$aero2+0.01) ) )`  
+
