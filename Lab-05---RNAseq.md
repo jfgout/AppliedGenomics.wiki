@@ -133,3 +133,30 @@ I've created such a file which you can find here: `/mnt/scratch/AppliedGenomics/
 Copy this file into your home directory and edit the script so that the "bd_out" variable points to a folder inside your home directory (where you have write permissions). Remember: everything after a "#" in a script file is a comment.  
 Then, run the script (from the folder where you have copied the script, type: `./runAll.sh`) and see how it creates all the job files for you.
 
+## 3.2 Visualizing the results.
+
+I've created a table that contains the FPKM values for all 4 samples: `/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/solution-public/all.tab`  
+Here, I will show you how to use the program R (https://www.r-project.org/) to visualize this data.
+Let's start by loading the R module: `module load R`  
+You can start R simply by typing "R"
+To exit the R program, type `q()` and then "n" when prompted if you want to save the workspace image.  
+Type the following commands in R:  
+
+`options(width=Sys.getenv("COLUMNS"))` \# This is just to make sure the display is using the full width of your screen.
+
+\# Now, we are loading the table of FPKM values with this command:
+`t = read.table("/mnt/scratch/AppliedGenomics/RNAseq-yeast/PRJNA484406/solution-public/all.tab", h=T, as.is=T, sep="\t")`  
+\# You can display the first 5 lines of this table with the following command:  
+`t[1:5,]`  
+  
+\# Now, let's make a histogram of FPKM values for the first replicate of the aerobic samples.  
+\# This part requires that you have the X11 forwarding activated (if you cannot open gedit on the server, this part will not work). It might take a few seconds before the image appears if you are working from home unless you have an extremely fast internet connection.  
+`hist( log2(t$aero1 + 0.01) , nclass=100, col="red" )`  
+\# Note that we are using the log2 transformation of the FPKM values and we add 0.01 to each FPKM value to avoid doing a log2-transformation of a zero value.  
+  
+\# The next step consists in looking at how similar the FPKM values are between replicates.  
+\# Visual representation with a scatter plot:  
+`plot( log2(t$aero1+0.01) , log2(t$aero2+0.01) )`  
+  
+\# And calculation of the r-square value:  
+summary(lm(log2(t$aero1+0.01) ~ log2(t$aero2+0.01) )  
