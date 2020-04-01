@@ -1,3 +1,5 @@
+# Introduction.  
+
 In this lab, we will analyze the genome of the virus causing the COVID-19 disease: SARS-CoV-2. This lab will require you to apply some of the techniques learned in previous labs (genome assembly) as well as learn some new techniques (genetic variant calling, sequence alignment and building phylogenetic trees).  
 
 
@@ -52,13 +54,16 @@ Use your favorite tools (less/nano/gedit/...) to inspect the [output_file] and a
 **Questions:**  How many ORFs were found by the program? How does this compare to what you learned in class (see slides for lecture #12) and how can you explain any difference?  
 Use the online NCBI blast to search for proteins with sequence similarity to the 3rd ORF (position: 21181 - 25059) predicted by **getorf**. Based on the blast results, what is this protein and what is its function in the virus?
   
-The structure of the SARS-CoV-2 genome (from: https://www.mdpi.com/1999-4915/11/1/59/htm)
+  
+The structure of the SARS-CoV-2 genome (from: https://www.mdpi.com/1999-4915/11/1/59/htm)  
+  
 ![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab06/sars-cov-structure.png)
 
 # 3. Variants finding.
 
 Viruses evolve rapidly because of their large population sizes and high mutation rates. In this section, you will compare the sequence that you have assembled (WA14-UW10) to that of a difference isolate (WA17-UW13). For this step, we will not perform a genome assembly. Instead, we will map the reads from the WA17-UW13 sequencng project onto the genome assembly that you have previously generated for WA14-UW10.  
 Mutations present in the WA17-UW13 isolate will appear as mismatches between the reads and the reference genome. But keep in mind that not all mismatches represent true mutations.  
+
 **Question:** What could create a mismatch between a read and the reference genome in the absence of a mutation?  
 (Hint: check the notes from lecture #2)
   
@@ -69,4 +74,108 @@ In the previous lab, you used **tophat** to map RNAseq reads to a reference geno
 ### 3.1.1 Genome index preparation.
 
 Before you can use **bowtie** to map reads against a genome, the fasta file that contains this genome sequence needs to be indexed (see: http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#the-bowtie2-build-indexer if you want more details). This is similar to the step from a previous lab where you had to build a blast database before using the program blast in the command line.  
+The command you will use this time is part of the bowtie package:  
+`module load bowtie2`
+
+The syntax is: `bowtie2-build [assembly.fa] [index_name]`
+
+I recommend using the assembly file name minus the extension for the [index_name] so that the command would be:  
+  
+`bowtie2-build WA14-UW10.fa WA14-UW10`
+
+### 3.1.2 Read mapping.
+
+The reads are in this file: `/mnt/scratch/AppliedGenomics/sars-cov-2/reads/SRR11278165.fastq`
+Mapping is done with **bowtie** using the following syntax:  
+  
+`bowtie2 -x [assembly_index] -U [reads.fastq] > [mapping-result.sam]`
+
+Where **[assembly_index]** is the index that you generated in the previous step, **[reads.fastq]** is the file containing the sequencing reads and **[mapping-result.sam]** is the file in which you want the results to be written.  
+
+The resulting file contains the mapping position of every single read. For example, if you want to know where the read **SRR11278165.18293** mapped, you could use:  
+  
+`grep "SRR11278165.18293" mapping-result.sam`
+
+And see that it maps at position 4,811 (4th column in the file)
+
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab06/grep-read.png)
+  
+**Question:** Where does the read "SRR11278165.18923" map?  
+
+## 3.2 Variant calling.  
+
+### 3.2.1 Summarizing read mapping information.  
+
+Before performing the actual step of variant calling, we will summarize the mapping information at each position inf the reference genome. This will require two steps, both of which rely on programs from the samtools package:  
+
+`module load samtools/1.9`
+  
+- step \#1. convert the [mapping-result.sam] file into a sorted bam file:
+
+`samtools view -u [mapping-result.sam] | samtools sort -o [mapping-result_sorted.bam]`
+
+- step \#2. generate the summary:  
+  
+`samtools mpileup -f [assembly.fa] [mapping-result_sorted.bam] > [summary.mpileup]`
+
+The resulting file [summary.mpileup] will look like this:  
+  
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab06/mpileup-1.png?raw=true)  
+  
+Make sure to read the description of the mpileup format to understand the information present in this file: http://samtools.sourceforge.net/pileup.shtml
+
+
+Locate the information for the genome position 72 with the command grep:  
+  
+grep -P "WA14-UW10\t72\t" [summary.mpileup]
+
+**Questions:** What is the reference base at position 72? Which nucleotide would that be in the actual +RNA virus genome? What is the coverage at this position? List the variants present at this position and give two possible explanations for the present of variant calls.
+
+### 3.2.2 Variant calling (for real this time)  
+
+We have finally arrived to the step of actual variant calling. This will be accomplished by the program LoFreq: http://csb5.github.io/lofreq/ so don't forget to:  
+`module load LoFreq/2.1.4`  
+  
+The syntax to use is as follows:  
+  
+`lofreq call -f [assembly.fa] -o [result.vcf] [mapping-result_sorted.bam]  `
+
+Where **[assembly.fa]** is the file containing the genome assembly, **[result.vcf]** is the file where the results will be written and **[mapping-result_sorted.bam]** is the sorted bam file that you generated in step \#1 of section 3.2.1  
+  
+Look at the file with the results (you may use **cat** as the file should be only ~30 lines long). A brief explanation of the columns is given in the header of the file. The first line of results should read:  
+  
+`WA14-UW10	7563	.	T	A	110	PASS	DP=250;AF=0.052000;SB=0;DP4=237,0,13,0`  
+  
+
+It indicates that a variant was found at position **7,563** on the chromosome named **WA14-UW10**. The reference base at this position is a **T** and the variant is an **A**. This position was covered by **250** reads, **237** of which supported the reference base call while **13** supported the variant base call, giving a variant allele frequency of **0.052000**  
+  
+You can look at the corresponding position in the mapping summary file with:  
+
+`grep -P "WA14-UW10\t7563\t" [summary.mpileup]`  
+
+**Question:** Which variant is present at the highest frequency? How do you explain the presence of high frequency and low frequency variants?  How many variants correspond to transitions vs transvertions? 
+  
+  
+# 4. Phylogenetic analysis.
+
+In the final section of this lab, you will compare the sequence that you assembled to that of other viruses available in public databases. Our goal is to reproduce a part of the analysis presented in this study: https://www.nature.com/articles/s41586-020-2012-7  
+  
+The sequences of a number of viruses presented in the Zhou et al. (2010) were downloaded and shared with us by Dr. Federico Hoffmann. The sequences are in:  
+  
+`/mnt/scratch/AppliedGenomics/sars-cov-2/genomes/subset-genomes.fna`
+
+Copy this file in your home directory and add the sequence that you've assembled in section 1 with the following command:  
+  
+`cat [assembly.fa] >> [subset-genomes.fna]`
+
+The [subset-genomes.fna] file should now contain the sequences of 31 viruses. We will align these 31 sequences using the program MAFT: https://mafft.cbrc.jp/alignment/software/  
+
+`module load mafft/7.407`
+
+The syntax to use is:  
+
+`mafft --auto [input_sequences.fna] > [aligned_sequences.aln]`  
+
+You may visualize the resulting alignment with the **seaview** program (module load seaview/5.0.1):  
+`seaview [aligned_sequences.aln]`
 
