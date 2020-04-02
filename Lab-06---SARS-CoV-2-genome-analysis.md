@@ -133,7 +133,7 @@ Locate the information for the genome position 72 with the command grep:
   
 grep -P "WA14-UW10\t72\t" [summary.mpileup]
 
-**Questions:** What is the reference base at position 72? Which nucleotide would that be in the actual +RNA virus genome? What is the coverage at this position? List the variants present at this position and give two possible explanations for the present of variant calls.
+**Questions:** What is the reference base at position 72? Which nucleotide would that be in the actual +RNA virus genome? What is the coverage at this position? List the variants present at this position and give two possible explanations for the presence of variant calls.
 
 ### 3.2.2 Variant calling (for real this time)  
 
