@@ -206,4 +206,6 @@ https://icytree.org/
   
 The tree you will obtain should look like this:  
   
-![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab06/covid-tree.png?raw=true)
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab06/covid-tree.png?raw=true)  
+  
+**Questions:** SARS-CoV-2 is suspected to be a zoonotic virus, meaning that it has recently spread from an animal to humans. Based on the tree that you have built, which animal is the most likely to be the reservoir for the virus that gave rise to SARS-CoV-2? Explain your reasoning. Does this fit the hypothesis presented in https://www.nature.com/articles/s41586-020-2012-7 ?
