@@ -192,7 +192,7 @@ The next step consists in building a phylogenetic tree from this sequence alignm
   
 The syntax is:  
   
-`raxml-ng --msa [alignment_file] --model GTR+G`  
+`raxml-ng --msa [alignment_file] --model GTR+G --threads 1`  
   
 This command will create a number of files including: **[alignment_file].raxml.bestTree**  
 You can visualize the tree with `seaview [alignment_file].raxml.bestTree`  
