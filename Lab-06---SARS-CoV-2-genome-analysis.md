@@ -190,6 +190,9 @@ You may visualize the resulting alignment with the **seaview** program (module l
 
 The next step consists in building a phylogenetic tree from this sequence alignment. There are many programs available for this task and many options within each of these programs. The one you will use is RAxML: https://cme.h-its.org/exelixis/web/software/raxml/  
   
+  
+RAxML is already available on lugh via: `module load RAxML-ng/0.9.0`  
+  
 The syntax is:  
   
 `raxml-ng --msa [alignment_file] --model GTR+G --threads 1`  
