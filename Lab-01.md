@@ -16,7 +16,7 @@ For MacOS: https://servicedesk.msstate.edu/TDClient/KB/ArticleDet?ID=1547
 
 For Windows: https://servicedesk.msstate.edu/TDClient/KB/ArticleDet?ID=1546
 
-Follow the instructions on the msstate service desk to (links provided above) to install Cisco AnyConnect VPN 
+Follow the instructions on the msstate service desk (links provided above) to install Cisco AnyConnect VPN 
 and log into the msstate VPN.
 
 
