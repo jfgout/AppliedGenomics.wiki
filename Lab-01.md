@@ -163,7 +163,42 @@ Create an empty file "script-loop.sh" and make it executable. Edit the file with
 
 Execute the script. What do you observe?
 
-**Exercise**: Modify the last script so that the maximum number (10 in this example) is now a variable passed on as the first argument to the script.
+Another way to generate a series of numbers from 1 to 10 would be to use the command "seq":
+
+> #!/bin/bash
+>
+> for i in $(seq 1 10)
+> do
+>    &nbsp; &nbsp; &nbsp; echo $i  
+> done 
+
+You can also try to run the command "seq" directly in the terminal and play with the options to generate different types of sequences. For example, try to generate the following sequences (see this tutorial on how to use the command "seq": https://www.geeksforgeeks.org/seq-command-in-linux-with-examples/):
+
+0
+20
+40
+60
+80
+100
+
+How about this one?
+
+5
+4
+3
+2
+1
+
+And one last (more complex):
+
+file001
+file002
+file003
+...
+file256
+
+
+**Exercise**: Modify the last script so that the maximum number (10 in this example) is now a variable passed on as the first argument to the script. Make sure to use the command "seq" instead of the {START..END} syntax (which, for some reason, does not accept variables for "START" and "END")
 
 
 That's it for today. Next week, we'll apply what we learned today to look at DNA sequence files and start assembling a genome!
