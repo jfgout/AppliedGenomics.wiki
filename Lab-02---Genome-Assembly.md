@@ -91,7 +91,7 @@ Then, edit the file with gedit or nano (or any other text editor available on lu
 ### 3.2 Submitting the job
 
 To submit your job, after saving your job file, type the following command:  
-**qsub -q class.q [your job file]**
+**qsub [your job file]**
 
 You can check the status of your job(s) by typing **qstat**  
 A state value of **r** means "running" (**qw** means waiting in queue)
