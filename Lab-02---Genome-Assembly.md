@@ -1,12 +1,12 @@
 
-# Applied Genomics - Lab 02 - Assembling a genome
+# Assembling a genome
 
 
 Our goal is to assemble a genome from some Illumina paired-end sequencing reads. To do so, we will be using a software named spades (http://cab.spbu.ru/software/spades/). In this lab, you will familiarize yourself with handling files and running programs on the supercomputer before finally assembling a genome!
 
 # 1. Let's look at the data we'll be using...
 
-The reads sequence is in these two files: /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_2.fastq
+The sequencing reads are in these two files: /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_2.fastq
 
 Use the "tabulation" auto-completion trick as much as possible to type the following command:  
 **cat /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq**
@@ -40,7 +40,7 @@ Use the manual to find out how to use the **wc** command to count how many lines
 
 Before we can use the software Spades, you will need to type the following command:  
 **module load spades/3.13.0**  
-Note that if you log out and then log back in to the server, you will need to type this command again before using spades (the effect of command lasts only as long as your current session on the server - if you are curious about what this "module" command does, you can read more about it here: http://modules.sourceforge.net/ However, for the purpose of this class, you only need to remember to use this command before using spades or any over software listed under **module avail**).
+Note that if you log out and then log back in to the server, you will need to type this command again before using spades (the effect of this command lasts only as long as your current session on the server - if you are curious about what this "module" command does, you can read more about it here: http://modules.sourceforge.net/ However, for the purpose of this class, you only need to remember to use this command before using spades or any over software listed under **module avail**).
 
 
 Look into the online spades manual (http://cab.spbu.ru/files/release3.14.0/manual.html#sec3) to find the correct syntax to run spades with two files (paired-end reads from one Illumina library).  
@@ -57,7 +57,7 @@ If you have the correct command line, spades should start working and your scree
 Congratulations, you are on your way to assembling a genome! However, after a few minutes (before spades is finished assembling the genome), you should see this error message:
 
 **Message from admin_lugh@lugh.biology.msstate.edu on (none) at 16:43 ...  
-Your process spades-core (10352) was killed because it exceeded the maximum time (10 minutes) allowed for interractive processes on Lugh.  
+Your process spades-core (10352) was killed because it exceeded the maximum time (10 minutes) allowed for interactive processes on Lugh.  
 Use the Sun Grid Engine queueing system to run longer processes.**
 
 ![](https://github.com/jfgout/AppliedGenomics/blob/master/img/spades-02.png)
@@ -112,3 +112,28 @@ The folder /mnt/scratch/AppliedGenomics/GenomeAssembly/PacBio/ contains one file
 These PacBio reads were obtained from the same organism as the Illumina reads used earlier. Find how to supply both the Illumina and PacBio reads to spades and get a new genome assembly that combines both types of data.
 
 Use the **fastaStats** utility to compare the two genome assemblies and discuss the results.
+
+# 5. Going the extra mile.
+
+For larger projects, you might have to use more than one pair of sequencing read files. When the number of files to use is large, writing the corresponding command can become challenging. The solution is to write a script which will automatically generate the corresponding command. The goal of this (optional) exercise is to write a script that will automatically generate the job file with the spades command for any list of paired-end reads files present in a given folder.
+
+An example of this is available in: /mnt/scratch/AppliedGenomics/GenomeAssembly/ExtraMile/
+
+If you are unsure what your spades command should look like, you can look at the file: /mnt/scratch/AppliedGenomics/GenomeAssembly/ExtraMile/run-spades.pbs
+
+Here is the general recipe to follow for your script, and the name of some functions you could use:
+
+1. You need to pass at least two arguments to your script: the path to the folder containing the reads and the path the folder where you want to store the results from spades. You might also pass the name of the PBS file as an argument.
+
+2. Write the "header" for your PBS file (the part that will remain the same, no matter how many/which sequencing reads file you are working on).
+
+3. Create a variable which you will initialize with the start of the spades command. You will then append to the end of this variable for each pair of file...
+
+4. Search for all the files named "*_1.fastq" in the folder that was passed as an argument (lookup the function "find" and how to iterate through the results from "find" in bash)
+
+4.a For each of these files, create a variable which contains the name of the paired file (one way is simply to substitute "_1.fastq" with "_2.fastq" in the file name...)
+
+4.b Append this pair of files to your growing spades command.
+
+5. Output your full spades command into the PBS file.
+
