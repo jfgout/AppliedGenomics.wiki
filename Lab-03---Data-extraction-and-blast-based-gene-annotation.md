@@ -62,7 +62,9 @@ The file **/mnt/scratch/AppliedGenomics/Annotation/yfjD.faa** contains the seque
   
 Find the location in your assembly of the gene encoding the alpha subunit of the RNA polymerase (this is a highly conserved gene, and every species will have at least one copy of this gene).
 Note that the different flavors of BLAST are available on the server simply by typing the name of the corresponding blast command.
-You can obtain the basic help with:
+You can obtain the basic help with:  
+
+
 `blastn -h`
 
 `tblastn -h`
