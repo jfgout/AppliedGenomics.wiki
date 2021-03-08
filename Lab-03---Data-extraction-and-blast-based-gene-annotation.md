@@ -64,8 +64,11 @@ Find the location in your assembly of the gene encoding the alpha subunit of the
 Note that the different flavors of BLAST are available on the server simply by typing the name of the corresponding blast command.
 You can obtain the basic help with:
 `blastn -h`
+
 `tblastn -h`
+
 `blastp -h`
+
 `blastx -h`
 
 Provide some details about how you proceeded to identify this gene.
