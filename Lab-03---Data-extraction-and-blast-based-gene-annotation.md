@@ -57,6 +57,15 @@ The file **/mnt/scratch/AppliedGenomics/Annotation/yfjD.faa** contains the seque
 
 **Question 8**: Where is the gene yfjD located in your genome assembly?
 
-**Question 9**: Here is a link to the RNA polymerase alpha subunit in the E. coli genome: [https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core](https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core) Find the location in your assembly of the gene encoding the alpha subunit of the RNA polymerase (this is a highly conserved gene, and every species will have at least one copy of this gene).
+**Question 9**: Here is a link to the RNA polymerase alpha subunit in the E. coli genome: [https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core](https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core)  
+
+  
+Find the location in your assembly of the gene encoding the alpha subunit of the RNA polymerase (this is a highly conserved gene, and every species will have at least one copy of this gene).
 Note that the different flavors of BLAST are available on the server simply by typing the name of the corresponding blast command.
+You can obtain the basic help with:
+`blastn -h`
+`tblastn -h`
+`blastp -h`
+`blastx -h`
+
 Provide some details about how you proceeded to identify this gene.
