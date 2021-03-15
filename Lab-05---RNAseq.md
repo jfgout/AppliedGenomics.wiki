@@ -189,3 +189,7 @@ Type the following commands in R:
 
 ![](https://github.com/jfgout/AppliedGenomics/blob/master/img/lab05/graph04.png)
 
+# 4. A new alternative to tophat: Kallisto
+
+While tophat is still frequently used, more recent methods based on pseudoalignment have been developed recently. The most popular one is called Kallisto: https://pachterlab.github.io/kallisto/about
+
