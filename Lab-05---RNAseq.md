@@ -20,7 +20,7 @@ The program that we will be using for this task is called **tophat**: [http://cc
 Read the documentation from this link to find the general syntax of tophat. Note that **\<argument\>** denotes mandatory arguments to the program.  
 
 For the first mandatory argument: <genome_index_base> , use:` /mnt/scratch/AppliedGenomics/RNAseq-yeast/DB/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel`
-This is an indexed database of the yeast reference genome. It is fairly similar to the database that you have build in a previous lab to use BLAST (except that this one is for tophat, not BLAST...).
+This is an indexed database of the yeast reference genome. It is fairly similar to the database that you have built in a previous lab to use BLAST (except that this one is for tophat, not BLAST...).
 
 The second mandatory argument is the file containing the RNAseq reads.  
   
