@@ -6,23 +6,23 @@ Our goal is to assemble a genome from some Illumina paired-end sequencing reads.
 
 # 1. Let's look at the data we'll be using...
 
-The sequencing reads are in these two files: /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_2.fastq
+The sequencing reads are in these two files: /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/goutfs/CMB8013/AppliedGenomics/GenomeAssembly/SRR8420302_2.fastq
 
 Use the "tabulation" auto-completion trick as much as possible to type the following command:  
-**cat /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq**
+**cat /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq**
 
 The command **cat** displays a file on the screen. However, because SRR8420302_1.fastq is a BIG file, displaying all the lines on the screen is not very convenient (and it can take a lot of time). You can interrupt the long ongoing cat command with the key combination: **ctrl+c** (yes, this means that ctrl+c will NOT work as a shortcut for "copy" in the terminal).
 
 When looking at large text files, you can use the command **less**. Type the following command:  
-**less /mnt/scratch/AppliedGenomics/GenomeAssembly/SRR8420302_1.fastq**  
+**less /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq**  
 and navigate through the file using the up/down arrows (as well as page up/page down and space bar). Simply type **q** to exit.
 
 So, how big is this file? We can use the command **ls** to find out. Type the following (again, using the tabulation auto-completion as much as possible):  
-**ls -l /mnt/scratch/AppliedGenomics/GenomeAssembly**  
-(note, this is exactly equivalent to **ls -l /mnt/scratch/AppliedGenomics/GenomeAssembly/** - the extra slash at the end of the last folder's name is optional)
+**ls -l /mnt/scratch/goutfs/CMB8013/GenomeAssembly**  
+(note, this is exactly equivalent to **ls -l /mnt/scratch/goutfs/CMB8013/GenomeAssembly/** - the extra slash at the end of the last folder's name is optional)
 
 You can see that the file size is 453,920,598 octets. To display the file size in a more "human readable" unit, you can use the following:  
-**ls -lh /mnt/scratch/AppliedGenomics/GenomeAssembly**  
+**ls -lh /mnt/scratch/goutfs/CMB8013/GenomeAssembly**  
 
 To see all the possible usages of the **ls** command, type the following: **man less**   
 **man** stands for "manual" and is the standard way to obtain help on a command in the shell.
@@ -91,27 +91,32 @@ Then, edit the file with gedit or nano (or any other text editor available on lu
 ### 3.2 Submitting the job
 
 To submit your job, after saving your job file, type the following command:  
-**qsub [your job file]**
+**sbatch -p gout [your job file]**
 
-You can check the status of your job(s) by typing **qstat**  
-A state value of **r** means "running" (**qw** means waiting in queue)
+The command **sbatch** submits a script file to the job submission system and the option **-p gout** specifies that it should run on the **gout** partition.
+
+You can check the status of your job(s) by typing **squeue**  
+
+To see only the jobs that you submitted (and ignore those from other users): **squeue -u [your login name]**
+
+To obtain more details on a specific job: **scontrol show job [jobID]**
 
 ### 3.3 Checking the results
 
-Once your job is not listed anymore by the **qstat** command, its execution is finished. You can check for potential error messages in two files ([jobFileName].o[jobNumber] and [jobFileName].e[jobNumber]) automatically created in your home directory.
+Once your job is not listed anymore by the **squeue** command, its execution is finished. You can check for potential error messages in two files (slurm[jobNumber].out and slurm[jobNumber].err) automatically created in the current folder.
 
 Now, check if Spades successfully produced a genome assembly.
 
 
 # 4. Exercise: Checking and improving the quality of the genome assembly.
 
-Use the program **fastaStats** (available directly in the command line, no need to use "module load") to obtain statistics about the genome assembly produced by spades.
+Use R and the library **Biostrings** to load the assembly fasta file and obtain statistics about the genome assembly produced by spades.
 
-The folder /mnt/scratch/AppliedGenomics/GenomeAssembly/PacBio/ contains one file with PacBio sequencing reads. What is the main difference between PacBio and Illumina reads?
+The folder /mnt/scratch/goutfs/CMB8013/GenomeAssembly/PacBio/ contains one file with PacBio sequencing reads. What is the main difference between PacBio and Illumina reads?
 
 These PacBio reads were obtained from the same organism as the Illumina reads used earlier. Find how to supply both the Illumina and PacBio reads to spades and get a new genome assembly that combines both types of data.
 
-Use the **fastaStats** utility to compare the two genome assemblies and discuss the results.
+Use R to compare the two genome assemblies and discuss the results.
 
 # 5. Going the extra mile.
 
@@ -119,7 +124,7 @@ For larger projects, you might have to use more than one pair of sequencing read
 
 An example of this is available in: /mnt/scratch/AppliedGenomics/GenomeAssembly/ExtraMile/
 
-If you are unsure what your spades command should look like, you can look at the file: /mnt/scratch/AppliedGenomics/GenomeAssembly/ExtraMile/run-spades.pbs
+If you are unsure what your spades command should look like, you can look at the file:  /mnt/scratch/goutfs/CMB8013/GenomeAssembly/ExtraMile/run-spades.pbs
 
 Here is the general recipe to follow for your script, and the name of some functions you could use:
 
