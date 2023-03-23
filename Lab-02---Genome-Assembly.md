@@ -6,7 +6,7 @@ Our goal is to assemble a genome from some Illumina paired-end sequencing reads.
 
 # 1. Let's look at the data we'll be using...
 
-The sequencing reads are in these two files: /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/goutfs/CMB8013/AppliedGenomics/GenomeAssembly/SRR8420302_2.fastq
+The sequencing reads are in these two files: /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq and /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_2.fastq
 
 Use the "tabulation" auto-completion trick as much as possible to type the following command:  
 **cat /mnt/scratch/goutfs/CMB8013/GenomeAssembly/SRR8420302_1.fastq**
