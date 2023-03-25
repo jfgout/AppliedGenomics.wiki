@@ -39,7 +39,7 @@ Use the manual to find out how to use the **wc** command to count how many lines
 # 2. Getting ready to assemble the genome.
 
 Before we can use the software Spades, you will need to type the following command:  
-**module load spades/3.13.0**  
+**module load Spades**  
 Note that if you log out and then log back in to the server, you will need to type this command again before using spades (the effect of this command lasts only as long as your current session on the server - if you are curious about what this "module" command does, you can read more about it here: http://modules.sourceforge.net/ However, for the purpose of this class, you only need to remember to use this command before using spades or any over software listed under **module avail**).
 
 
