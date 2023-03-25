@@ -45,6 +45,8 @@ Note that if you log out and then log back in to the server, you will need to ty
 
 Look into the online spades manual (http://cab.spbu.ru/files/release3.14.0/manual.html#sec3) to find the correct syntax to run spades with two files (paired-end reads from one Illumina library).  
 
+Alternatively, you can types: **spades.py --help** to display the help message in the temrinal.
+
 To help you find the correct syntax, here are a few points to consider:  
 * Are the reads stored in file pairs or interleaved files?
 * Which file contains the left reads and which file contains the right reads?
