@@ -58,14 +58,15 @@ If you have the correct command line, spades should start working and your scree
 
 Congratulations, you are on your way to assembling a genome! However, after a few minutes (before spades is finished assembling the genome), you should see this error message:
 
-**Message from admin_lugh@lugh.biology.msstate.edu on (none) at 16:43 ...  
-Your process spades-core (10352) was killed because it exceeded the maximum time (10 minutes) allowed for interactive processes on Lugh.  
-Use the Sun Grid Engine queueing system to run longer processes.**
+**
+Message from admin_lugh@lughhead (as root) on <no tty> at 13:08 ...
+Warning, your process 'spades-hammer' was killed because it was taking up too many resources on the head node. Please, use the job submission system.
+EOF**
 
 ![](https://github.com/jfgout/AppliedGenomics/blob/master/img/spades-02.png)
 
 
-So, let's use the Sun Grid Engine to run the spades assembly command!
+So, let's use the job submission system to run the spades assembly command!
 
 # 3. Submitting jobs on the server
 
