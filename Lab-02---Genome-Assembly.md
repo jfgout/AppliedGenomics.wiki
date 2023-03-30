@@ -111,9 +111,33 @@ Once your job is not listed anymore by the **squeue** command, its execution is 
 Now, check if Spades successfully produced a genome assembly.
 
 
-# 4. Exercise: Checking and improving the quality of the genome assembly.
+# 4. Exercise: Checking the quality of the genome assembly.
 
 Use R and the library **Biostrings** to load the assembly fasta file and obtain statistics about the genome assembly produced by spades.
+
+`library(Biostrings)`
+`genome <- readDNAStringSet("scaffolds.fasta")`
+
+You can obtain the length of all the scaffolds with:
+
+`width(genome)`
+
+Check the documentation for the function **N50** (provided with the Biostrings package)
+
+Let's write our own version of the N50 function (my_n50). We will implement 2 different versions:
+
+1. Using the **sort** function provided by R.
+2. With our own **my_sort** sorting function.
+
+
+We will cover (in class) 3 different algorithms to sort a vector:
+* selection sort
+* insertion sort
+* bubble sort
+
+Make sure to compare efficiency of these different algorithms.
+
+# 5. Improving the quality of the genome assembly.
 
 The folder /mnt/scratch/goutfs/CMB8013/GenomeAssembly/PacBio/ contains one file with PacBio sequencing reads. What is the main difference between PacBio and Illumina reads?
 
@@ -121,7 +145,7 @@ These PacBio reads were obtained from the same organism as the Illumina reads us
 
 Use R to compare the two genome assemblies and discuss the results.
 
-# 5. Going the extra mile.
+# 6. Going the extra mile.
 
 For larger projects, you might have to use more than one pair of sequencing read files. When the number of files to use is large, writing the corresponding command can become challenging. The solution is to write a script which will automatically generate the corresponding command. The goal of this (optional) exercise is to write a script that will automatically generate the job file with the spades command for any list of paired-end reads files present in a given folder.
 
