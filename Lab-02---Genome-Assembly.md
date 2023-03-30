@@ -115,8 +115,9 @@ Now, check if Spades successfully produced a genome assembly.
 
 Use R and the library **Biostrings** to load the assembly fasta file and obtain statistics about the genome assembly produced by spades.
 
-`library(Biostrings)`
-`genome <- readDNAStringSet("scaffolds.fasta")`
+`library(Biostrings)
+
+genome <- readDNAStringSet("scaffolds.fasta")`
 
 You can obtain the length of all the scaffolds with:
 
