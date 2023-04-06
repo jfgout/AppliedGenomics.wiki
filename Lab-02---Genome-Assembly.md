@@ -130,8 +130,8 @@ Let's write our own version of the N50 function (my_n50). We will implement 2 di
 
 Here is a solution for this exercise:
 
-`myN50 <- function(vLengths){`
-  `# Let's start by sorting the vector of sizes in decreasing order (= largest scaffold first)`
+`myN50 <- function(vLengths){`<br>
+  `# Let's start by sorting the vector of sizes in decreasing order (= largest scaffold first)`<br>
   `vlo <- sort(vLengths, decreasing = T)`
   
   `# Target size represents half of the total assembly size`
