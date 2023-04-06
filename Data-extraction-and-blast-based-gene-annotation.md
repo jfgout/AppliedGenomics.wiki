@@ -1,4 +1,4 @@
-In this lab, we will have a closer look at the genome assembly that you obtained in the previous lab. To ensure that everyone works on the exact same file, copy the file **/mnt/scratch/AppliedGenomics/GenomeAssembly/assembly_with_pacbio.fna** into your home directory.
+In this lab, we will have a closer look at the genome assembly that you obtained in the previous lab. To ensure that everyone works on the exact same file, copy the file **/mnt/scratch/goutfs/CMB8013/GenomeAssembly/assembly-with-pacbio.fna** into your home directory.
 
 **Question 1:** What is the file extension ".fna" used for? How about the file extension ".faa"?  
 Hint: do a google search of "fna vs faa".
@@ -23,7 +23,7 @@ This is done with the command "**makeblastdb**" . You can create a custom databa
 
 `makeblastdb –in mydb.fsa –dbtype nucl –parse_seqids`
 
-"makeblastdb" is available with: **module load blast/2.8.1**
+"makeblastdb" is available with: **module load blast**
 
 You can read a more detailed documentation at [https://www.ncbi.nlm.nih.gov/books/NBK279688/](https://www.ncbi.nlm.nih.gov/books/NBK279688/).
 
@@ -39,19 +39,13 @@ See help on using blastdbcmd here: [https://www.ncbi.nlm.nih.gov/books/NBK279684
 
 ### Searching for an open reading frame.
 
-Use the program **basicORF_finder** to find the location of the longest Open Reading Frame (ORF) in the sequence you've just extracted. Column #2 of the output is the position of start of the ORF and column #3 is the size of the ORF.
-
-**Question 5**: This sequence is likely to contain a protein-coding gene. What would be the coordinates of this gene in the assembly?
-
-Extract the exact sequence of the gene from the assembly and translate the sequence using an online DNA-to-protein translation tool (for example: https://web.expasy.org/translate/)
-
-Use the corresponding protein sequence to search for similar proteins in the NCBI BLAST database ([https://blast.ncbi.nlm.nih.gov/](https://blast.ncbi.nlm.nih.gov/).
+Use R to search for ORFs in this sequence and use the corresponding protein sequence to search for similar proteins in the NCBI BLAST database ([https://blast.ncbi.nlm.nih.gov/](https://blast.ncbi.nlm.nih.gov/).
 
 **Question 6**: Based on the BLAST result, what is the function of the gene that you have identified?
 
 **Searching for a specific gene.**
 
-The file **/mnt/scratch/AppliedGenomics/Annotation/yfjD.faa** contains the sequence of a protein. Use blast locally to find the location of the gene that codes for this protein.
+The file **/mnt/scratch/goutfs/CMB8013/GenomeAssembly/yfjD.faa** contains the sequence of a protein. Use blast locally to find the location of the gene that codes for this protein.
 
 **Question 7**: Which flavor of BLAST will you be using?
 
