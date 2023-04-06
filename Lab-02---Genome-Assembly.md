@@ -127,13 +127,92 @@ Check the documentation for the function **N50** (provided with the Biostrings p
 Let's write our own version of the N50 function (my_n50). We will implement 2 different versions:
 
 1. Using the **sort** function provided by R.
+
+Here is a solution for this exercise:
+
+`myN50 <- function(vLengths){`
+  `# Let's start by sorting the vector of sizes in decreasing order (= largest scaffold first)`
+  `vlo <- sort(vLengths, decreasing = T)`
+  
+  `# Target size represents half of the total assembly size`
+  `targetSize <- sum(vlo) / 2`
+
+  `# "total" will keep track of the cumulative size of the first i scaffolds`
+  `total <- vlo[1]`
+  `i <- 1`
+  `while( total < targetSize ){`
+    `i <- i + 1`
+    `total <- total + vlo[i]`
+  `}`
+  `n50 <- vLengths[i]`
+  `n50`
+`}`
+
+
 2. With our own **my_sort** sorting function.
 
 
 We will cover (in class) 3 different algorithms to sort a vector:
+
 * selection sort
+
+`my_selectionSort <- function(v){`
+  `# We start by creating an empty vector of the same size as the vector to sort`
+  `vSorted <- rep(NA, length(v))`
+  `nbToDo <- length(v)`
+  `nbDone <- 0`
+
+  `# This loop will perform as many iterations as there are elements in the vector.`
+  `# At each iteration, it will select the largest value in the vector and add it `
+  `# to the new sorted vector (and remove it from the old vector).`
+  `while(nbDone < nbToDo){`
+    `nbDone <- nbDone + 1`
+    `wm <- which.max(v)`
+    `vSorted[nbDone] <- v[wm]`
+    `v[wm] <- NA`
+  `}`
+  `vSorted`
+`}`
+
+
 * insertion sort
+
+`myInsertionSort <- function(v){`
+  `nbElements <- length(v)`
+  `for(i in (2:nbElements)){`
+    `currentValue <- v[i]`
+    `j <- i-1`
+    `# Searching for the position where the 'currentValue' should be inserted.`
+    `while(j > 0 && v[j] < currentValue){`
+      `j <- j - 1`
+    `}`
+    `if( j < (i-1) ){`
+      `v <- append(v[-i], value = currentValue, after = j)`
+    `}`
+  `}`
+  `v`
+`}`
+
+
 * bubble sort
+
+`myBubbleSort <- function(v){`
+  `nbSwap <- 1`
+  `nbElements <- length(v)`
+  `while(nbSwap > 0){`
+    `nbSwap <- 0`
+    `for(i in (2:nbElements)){`
+      `if( v[i-1] > v[i] ){`
+        `vtmp <- v[i-1]`
+        `v[i-1] <- v[i]`
+        `v[i] <- vtmp`
+        `nbSwap <- nbSwap + 1`
+      `}`
+    `}`
+  `}`
+  `v`
+`}`
+
 
 Make sure to compare efficiency of these different algorithms.
 
