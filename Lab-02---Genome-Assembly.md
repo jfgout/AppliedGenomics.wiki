@@ -43,7 +43,7 @@ Before we can use the software Spades, you will need to type the following comma
 Note that if you log out and then log back in to the server, you will need to type this command again before using spades (the effect of this command lasts only as long as your current session on the server - if you are curious about what this "module" command does, you can read more about it here: http://modules.sourceforge.net/ However, for the purpose of this class, you only need to remember to use this command before using spades or any over software listed under **module avail**).
 
 
-Look into the online spades manual (http://cab.spbu.ru/files/release3.14.0/manual.html#sec3) to find the correct syntax to run spades with two files (paired-end reads from one Illumina library).  
+Look into the online spades manual (https://ablab.github.io/spades/) to find the correct syntax to run spades with two files (paired-end reads from one Illumina library).  
 
 Alternatively, you can types: **spades.py --help** to display the help message in the terminal.
 
