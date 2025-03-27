@@ -41,17 +41,17 @@ See help on using blastdbcmd here: [https://www.ncbi.nlm.nih.gov/books/NBK279684
 
 Use R to search for ORFs in this sequence and use the corresponding protein sequence to search for similar proteins in the NCBI BLAST database ([https://blast.ncbi.nlm.nih.gov/](https://blast.ncbi.nlm.nih.gov/).
 
-**Question 6**: Based on the BLAST result, what is the function of the gene that you have identified?
+**Question 5**: Based on the BLAST result, what is the function of the gene that you have identified?
 
 **Searching for a specific gene.**
 
 The file **/mnt/scratch/goutfs/CMB8013/GenomeAssembly/yfjD.faa** contains the sequence of a protein. Use blast locally to find the location of the gene that codes for this protein.
 
-**Question 7**: Which flavor of BLAST will you be using?
+**Question 6**: Which flavor of BLAST will you be using?
 
-**Question 8**: Where is the gene yfjD located in your genome assembly?
+**Question 7**: Where is the gene yfjD located in your genome assembly?
 
-**Question 9**: Here is a link to the RNA polymerase alpha subunit in the E. coli genome: [https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core](https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core)  
+**Question 8**: Here is a link to the RNA polymerase alpha subunit in the E. coli genome: [https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core](https://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Gene/Summary?g=b3295;r=Chromosome:3440040-3441029;t=AAC76320;db=core)  
 
   
 Find the location in your assembly of the gene encoding the alpha subunit of the RNA polymerase (this is a highly conserved gene, and every species will have at least one copy of this gene).
