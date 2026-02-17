@@ -51,7 +51,7 @@ no starts/dots showing hidden password entry). This is normal. Simply type (or c
 
 You should see the following welcome screen:
 
-![](https://github.com/jfgout/AppliedGenomics/blob/master/img/Screenshot%20from%202020-01-08%2011-21-15.png)
+![](https://github.com/jfgout/AppliedGenomics/blob/master/img/LughSplashScreen.png)
 
 To close the connection, simply type in the shell: "exit" and press enter.
 
