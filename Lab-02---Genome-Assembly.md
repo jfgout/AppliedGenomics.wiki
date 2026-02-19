@@ -134,21 +134,21 @@ Let's write our own version of the N50 function (my_n50). We will implement 2 di
 Here is a solution for this exercise:
 
 `myN50 <- function(vLengths){`<br>
-  `# Let's start by sorting the vector of sizes in decreasing order (= largest scaffold first)`<br>
-  `vlo <- sort(vLengths, decreasing = T)`<br>
+  `  # Let's start by sorting the vector of sizes in decreasing order (= largest scaffold first)`<br>
+  `  vlo <- sort(vLengths, decreasing = T)`<br>
   <br>
-  `# Target size represents half of the total assembly size`<br>
-  `targetSize <- sum(vlo) / 2`<br>
+  `  # Target size represents half of the total assembly size`<br>
+  `  targetSize <- sum(vlo) / 2`<br>
 <br>
-  `# "total" will keep track of the cumulative size of the first i scaffolds`<br>
-  `total <- vlo[1]`<br>
-  `i <- 1`<br>
-  `while( total < targetSize ){`<br>
-    `i <- i + 1`<br>
-    `total <- total + vlo[i]`<br>
-  `}`<br>
-  `n50 <- vLengths[i]`<br>
-  `n50`<br>
+  `  # "total" will keep track of the cumulative size of the first i scaffolds`<br>
+  `  total <- vlo[1]`<br>
+  `  i <- 1`<br>
+  `  while( total < targetSize ){`<br>
+    `  i <- i + 1`<br>
+    `  total <- total + vlo[i]`<br>
+  `  }`<br>
+  `  n50 <- vLengths[i]`<br>
+  `  n50`<br>
 `}`<br>
 
 
