@@ -169,10 +169,10 @@ We will cover (in class) 3 different algorithms to sort a vector:
   `# At each iteration, it will select the largest value in the vector and add it `<br>
   `# to the new sorted vector (and remove it from the old vector).`<br>
   `while(nbDone < nbToDo){`<br>
-    `nbDone <- nbDone + 1`<br>
-    `wm <- which.max(v)`<br>
-    `vSorted[nbDone] <- v[wm]`<br>
-    `v[wm] <- NA`<br>
+    `  nbDone <- nbDone + 1`<br>
+    `  wm <- which.max(v)`<br>
+    `  vSorted[nbDone] <- v[wm]`<br>
+    `  v[wm] <- NA`<br>
   `}`<br>
   `vSorted`<br>
 `}`<br>
