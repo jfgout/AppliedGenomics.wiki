@@ -160,41 +160,41 @@ We will cover (in class) 3 different algorithms to sort a vector:
 * selection sort
 
 `my_selectionSort <- function(v){`<br>
-  `# We start by creating an empty vector of the same size as the vector to sort`<br>
-  `vSorted <- rep(NA, length(v))`<br>
-  `nbToDo <- length(v)`<br>
-  `nbDone <- 0`<br>
+  `  # We start by creating an empty vector of the same size as the vector to sort`<br>
+  `  vSorted <- rep(NA, length(v))`<br>
+  `  nbToDo <- length(v)`<br>
+  `  nbDone <- 0`<br>
 <br>
-  `# This loop will perform as many iterations as there are elements in the vector.`<br>
-  `# At each iteration, it will select the largest value in the vector and add it `<br>
-  `# to the new sorted vector (and remove it from the old vector).`<br>
-  `while(nbDone < nbToDo){`<br>
-    `  nbDone <- nbDone + 1`<br>
-    `  wm <- which.max(v)`<br>
-    `  vSorted[nbDone] <- v[wm]`<br>
-    `  v[wm] <- NA`<br>
-  `}`<br>
-  `vSorted`<br>
+  `  # This loop will perform as many iterations as there are elements in the vector.`<br>
+  `  # At each iteration, it will select the largest value in the vector and add it `<br>
+  `  # to the new sorted vector (and remove it from the old vector).`<br>
+  `  while(nbDone < nbToDo){`<br>
+    `    nbDone <- nbDone + 1`<br>
+    `    wm <- which.max(v)`<br>
+    `    vSorted[nbDone] <- v[wm]`<br>
+    `    v[wm] <- NA`<br>
+  `  }`<br>
+  `  vSorted`<br>
 `}`<br>
 
 
 * insertion sort
 
 `myInsertionSort <- function(v){`<br>
-  `nbElements <- length(v)`<br>
-  `for(i in (2:nbElements)){`<br>
-    `currentValue <- v[i]`<br>
-    `j <- i-1`<br>
-    `# Searching for the position where the 'currentValue' should be inserted.`<br>
-    `while(j > 0 && v[j] < currentValue){`<br>
-      `j <- j - 1`<br>
-    `}`<br>
-    `if( j < (i-1) ){`<br>
-      `v <- append(v[-i], value = currentValue, after = j)`<br>
-    `}`<br>
-  `}`<br>
-  `v`<br>
-`}`<br>
+  `  nbElements <- length(v)`<br>
+  `  for(i in (2:nbElements)){`<br>
+    `    currentValue <- v[i]`<br>
+    `    j <- i-1`<br>
+    `    # Searching for the position where the 'currentValue' should be inserted.`<br>
+    `    while(j > 0 && v[j] < currentValue){`<br>
+      `       j <- j - 1`<br>
+    `      }`<br>
+    `      if( j < (i-1) ){`<br>
+      `        v <- append(v[-i], value = currentValue, after = j)`<br>
+    `        }`<br>
+  `      }`<br>
+  `      v`<br>
+`    }`<br>
 
 
 * bubble sort
