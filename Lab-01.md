@@ -12,9 +12,9 @@ network (vpn).
 This requires the installation of a piece of software on your computer. Instruction on how to do this are 
 available here:
 
-For MacOS: https://servicedesk.msstate.edu/TDClient/KB/ArticleDet?ID=1547
+For MacOS: https://servicedesk.its.msstate.edu/TDClient/45/Portal/KB/ArticleDet?ID=2061
 
-For Windows: https://servicedesk.msstate.edu/TDClient/KB/ArticleDet?ID=1546
+For Windows: https://servicedesk.its.msstate.edu/TDClient/45/Portal/KB/ArticleDet?ID=2051
 
 Follow the instructions on the msstate service desk (links provided above) to install Cisco AnyConnect VPN 
 and log into the msstate VPN.
