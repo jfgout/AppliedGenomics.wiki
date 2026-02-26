@@ -94,12 +94,9 @@ Then, edit the file with gedit or nano (or any other text editor available on lu
 ### 3.2 Submitting the job
 
 To submit your job, after saving your job file, type the following command:  
-**sbatch -p gout [your job file]**
-
-Things might run a bit faster when using the regular queue instead of the "gout" node:
 **sbatch [your job file]**
 
-The command **sbatch** submits a script file to the job submission system and the option **-p gout** specifies that it should run on the **gout** partition.
+The command **sbatch** submits a script file to the job submission system.
 
 You can check the status of your job(s) by typing **squeue**  
 
