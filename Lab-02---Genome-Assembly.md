@@ -200,20 +200,20 @@ We will cover (in class) 3 different algorithms to sort a vector:
 * bubble sort
 
 `myBubbleSort <- function(v){`<br>
-  `nbSwap <- 1`<br>
-  `nbElements <- length(v)`<br>
-  `while(nbSwap > 0){`<br>
-    `nbSwap <- 0`<br>
-    `for(i in (2:nbElements)){`<br>
-      `if( v[i-1] > v[i] ){`<br>
-        `vtmp <- v[i-1]`<br>
-        `v[i-1] <- v[i]`<br>
-        `v[i] <- vtmp`<br>
-        `nbSwap <- nbSwap + 1`<br>
-      `}`<br>
-    `}`<br>
-  `}`<br>
-  `v`<br>
+  `  nbSwap <- 1`<br>
+  `  nbElements <- length(v)`<br>
+  `  while(nbSwap > 0){`<br>
+    `    nbSwap <- 0`<br>
+    `    for(i in (2:nbElements)){`<br>
+      `     if( v[i-1] > v[i] ){`<br>
+        `      vtmp <- v[i-1]`<br>
+        `      v[i-1] <- v[i]`<br>
+        `      v[i] <- vtmp`<br>
+        `      nbSwap <- nbSwap + 1`<br>
+      `     }`<br>
+    `    }`<br>
+  `   }`<br>
+  `   v`<br>
 `}`<br>
 
 
