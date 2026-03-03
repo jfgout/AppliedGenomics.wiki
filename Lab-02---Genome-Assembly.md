@@ -211,9 +211,9 @@ We will cover (in class) 3 different algorithms to sort a vector:
         `      v[i] <- vtmp`<br>
         `      nbSwap <- nbSwap + 1`<br>
       `     }`<br>
-    `    }`<br>
-  `   }`<br>
-  `   v`<br>
+  `      }`<br>
+  `  }`<br>
+  `  v`<br>
 `}`<br>
 
 
